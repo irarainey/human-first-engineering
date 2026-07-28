@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.1.3] - 2026-07-28
+
+**Context engineering guidance**
+
+- Clarified that model memory can help an individual assistant but does not
+  replace shared, reviewable, human-owned engineering knowledge.
+- Added guidance to prefer the most faithful available task reference — code,
+  tests, schemas, contracts, and working design artefacts — over a weaker prose
+  summary, while preserving intent and decisions in durable documentation.
+- Cited Anthropic's Claude-specific context-engineering guidance as supporting
+  evidence for tool-neutral principles, not as a dependency on Claude.
+- Tightened the `AGENTS.md`, `CLAUDE.md`, and Context Bootstrap templates:
+  reserve always-loaded rules for non-obvious or high-consequence requirements,
+  and let assistants infer ordinary conventions from repository evidence.
+
 ## [1.1.2] - 2026-07-17
 
 **Agent instruction-file guidance**

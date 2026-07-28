@@ -8,7 +8,12 @@ AI tools are clever, but not magic. A model works over a finite *context window*
 
 That is the mechanism behind the symptoms engineers report constantly: AI losing track of earlier decisions, re-explaining the same project goals, inconsistent approaches because the original rationale was gone, and architectural knowledge that exists only in a chat that has since scrolled away.
 
-Human-First Engineering treats this as an engineering problem, not an AI problem. More model memory will not fix it — because the real question is not *"how do we stop the model forgetting?"* It is *"what engineering knowledge deserves to survive, and how do we deliberately preserve it — for the next engineer as much as the next agent?"*
+Human-First Engineering treats this as an engineering problem, not an AI problem.
+More model memory may improve recall for one assistant, but cannot by itself solve
+a team knowledge problem. The real question is not *"how do we stop the model
+forgetting?"* It is *"what engineering knowledge deserves to survive, and how
+do we deliberately preserve it — for the next engineer as much as the next
+agent?"*
 
 ## 🧭 What context engineering is
 
@@ -43,6 +48,17 @@ If the rationale for an architecture lives only in one engineer's chat history, 
 Human-First Engineering uses the same words for something with a different subject and audience: not facts fed to a model, but a team's engineering reasoning — decisions, rejected alternatives, architecture, constraints — written for the humans on the team first, and read by AI as a side effect. The table above already draws that line for a single interaction; this page is about the durable, team-owned version. Where this page says "context engineering," read that wider, team-owned practice, not the model-facing one described above.
 
 None of the underlying discipline is new — notes, runbooks, wikis, and ADRs are how teams have always kept reasoning from evaporating, long before any of it had an AI attached. What AI adds is the constraint from the opening section: a context window that is finite and paid for in tokens on every read, so a person can skim a wiki and quietly discard what does not matter, but an assistant fed everything at once cannot. One bloated instructions file destroys the fidelity that discipline was meant to protect. The real engineering problem is not inventing documentation practice — it is making it survive a small, expensive window, which is why this page insists on a small always-on core and a linked file opened only when the task needs it.
+
+### Model-specific guidance is evidence, not a dependency
+
+Models and tools change quickly. Anthropic's
+[The new rules of context engineering for Claude 5 generation models](https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models)
+is a useful, current, Claude-specific example: it recommends model judgement,
+well-designed interfaces, and progressive disclosure over exhaustive
+instructions. Those recommendations support the general practices on this page,
+but do not make Claude's features or behaviour a requirement of HFE. Use the
+documentation for the tool in front of you; keep the durable engineering
+knowledge human-owned and tool-neutral.
 
 ## 🏛️ Context as an engineering asset
 
@@ -129,6 +145,23 @@ More context is not better context. Everything the tool reads by default costs t
 - **Make `CONTEXT.md` an index, not an encyclopedia.** Keep it to the handful of facts and constraints that must always be in view, plus links to the deeper documents. It is the map, not the territory.
 - **Reference, don't inline.** `ARCHITECTURE.md`, full ADRs, and detailed specs are linked from the core and opened only when a task actually touches them. A decision log can be a one-line-per-entry index that links to a full ADR — the line stays in context; the ADR is read only when it becomes relevant.
 - **Load on demand.** The default is: always read the small core, open a linked document only when the current task makes it relevant. That keeps the window lean without losing the ability to go deep.
+
+### Prefer the most faithful source
+
+Context does not have to be prose. When an existing artefact expresses the
+current state or expected behaviour more faithfully than a summary, point to it
+instead of translating it:
+
+- Code and configuration show how the system works now.
+- Tests, schemas, and interface contracts state behaviour precisely.
+- Mock-ups and other working design artefacts can express an intended interface
+  better than a written description.
+
+Prose still carries what those artefacts cannot: intent, constraints, decisions,
+and rejected alternatives. Keep that reasoning in its durable home, then link
+to the relevant code, tests, contracts, or designs when a task needs detail.
+This protects fidelity without turning the always-on core into a copy of the
+repository.
 
 ### Importance levels double as load levels
 

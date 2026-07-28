@@ -5,6 +5,10 @@ at the repository root, then adapt the **Project context** and **Common
 commands** sections to your codebase. Keep it short — if it exceeds one page,
 split or prune.
 
+Keep local additions specific to your project. Standing guidance should capture
+non-obvious, high-consequence constraints and workflows; assistants can infer
+ordinary style and conventions from the surrounding code and tests.
+
 Copy everything in the block below.
 
 ````markdown
@@ -44,7 +48,8 @@ In these categories, propose — do not decide. The engineer leads; you support.
 
 ## Code expectations
 
-- Match the surrounding code's style, naming, and structure.
+- Infer ordinary style, naming, and conventions from the surrounding code and
+  tests; do not restate obvious conventions the code already shows.
 - Small, focused changes over broad rewrites. If a rewrite is genuinely warranted, say so and propose the scope before starting.
 - Include tests for non-trivial behaviour. State clearly what each test is checking and why.
 - Type annotations, error handling, and logging follow the project's existing patterns.

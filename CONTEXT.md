@@ -13,7 +13,7 @@ and a **toolkit** (how to embed both in a team).
 
 ## Current state
 
-- Live, at version **1.1.0**.
+- Live, at version **1.1.3**.
 - Recently migrated from Jekyll to VitePress (see DECISIONS.md, D-001).
 - v1.1 added context engineering, AI-review as a distinct skill, and team
   practices — all as behaviours/toolkit content, not new pillars.

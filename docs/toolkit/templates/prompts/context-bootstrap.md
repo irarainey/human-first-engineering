@@ -25,6 +25,8 @@ Read what the repository already tells you before writing anything:
   CLAUDE.md, .cursorrules, .github/instructions/**, or similar.
 - Project structure, entry points, and module boundaries.
 - Build, dependency, and config files (package manifests, CI workflows, IaC).
+- Authoritative task artefacts: code, tests, schemas, API contracts, mock-ups,
+  and working design files.
 
 List the sources you used. Where the repository does not tell you something,
 say so — do not guess, and do not fill gaps with generic best practice.
@@ -94,6 +96,9 @@ without being told:
 - Keep the chosen instruction file short. Point at CONTEXT.md and the linked
   docs; do not copy their content in. The instruction file is the hook, not a
   second copy of the context.
+- Reserve standing guidance for non-obvious, project-specific constraints and
+  high-consequence work. Do not fill it with ordinary style or workflow rules
+  the assistant can infer from the code, tests, and tooling.
 
 ## Rules for everything you write
 
@@ -111,6 +116,11 @@ without being told:
   - REFERENCE — load only if needed; reconstructable from the code.
 - Prefer linking over inlining. The always-on core stays small; depth lives in
   files opened only when a task needs them.
+- Prefer authoritative artefacts over prose summaries. Where code, tests,
+  schemas, contracts, or mock-ups express the current state or expected
+  behaviour, link to them rather than copying a weaker description into a
+  context file. Preserve intent, constraints, and decisions in prose when the
+  artefact cannot express them.
 - Flag every assumption. If you cannot verify a claim from the repository,
   mark it clearly for me to confirm rather than stating it as fact.
 

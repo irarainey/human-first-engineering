@@ -2,7 +2,14 @@
 
 A project-memory file. It gives any engineer — or any AI session or agent — the goals, current state, and constraints they need to be useful immediately, without re-explaining the project from scratch.
 
-Save it as `CONTEXT.md` at the root of your repository. Alongside your instruction file, it is one of the files the tool should always read, so keep it small — a page at most — and make it mostly an index: inline only what is `CRITICAL`, and link deeper documents (`ARCHITECTURE.md`, ADRs, specs) to be opened only when relevant. Curate it; do not let it accrete. See [Context Engineering](../context-engineering.md) for the reasoning behind this file.
+Save it as `CONTEXT.md` at the root of your repository. Alongside your
+instruction file, it is one of the files the tool should always read, so keep it
+small — a page at most — and make it mostly an index: inline only what is
+`CRITICAL`, and link deeper documents (`ARCHITECTURE.md`, ADRs, specs) and
+authoritative task artefacts (code, tests, schemas, contracts, mock-ups) to be
+opened only when relevant. Curate it; do not let it accrete. See
+[Context Engineering](../context-engineering.md) for the reasoning behind this
+file.
 
 The block below is a realistic example. Replace it with your project's specifics.
 
@@ -53,6 +60,7 @@ _Read these only when the task touches them — do not pull them in by default._
 
 - Architecture & boundaries → `ARCHITECTURE.md`
 - Significant decisions (the *why*, and what we rejected) → `DECISIONS.md`
+- Task evidence → relevant code, tests, schemas, contracts, and mock-ups
 - Agent guidance → `AGENTS.md` or your tool's native instruction file
 ````
 
