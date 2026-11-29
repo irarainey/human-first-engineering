@@ -52,7 +52,7 @@ The site has three parts: the **manifesto** (what we believe), the **framework**
   cross-page anchor links use the clean single-hyphen form (see DECISIONS.md, D-004).
   The build validates linked *files* but not *anchors* — check anchors separately.
 - **Spelling.** British English throughout (D-006).
-- **Version.** `1.1.3`, tracked in three places that must stay in step: `VERSION`,
+- **Version.** `1.1.4`, tracked in three places that must stay in step: `VERSION`,
   `package.json`, and `hfeVersion` in `config.ts`.
 
 ## Why it is built this way
