@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.4] - 2026-11-29
+
+- Added [Hodges](https://humanfirstengineering.dev/hodges) to the toolkit,
+  with a pull request review example and links to the tool and its user guide.
+
 ## [1.1.3] - 2026-07-28
 
 **Context engineering guidance**
