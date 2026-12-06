@@ -52,7 +52,6 @@ export default defineConfig({
       { text: 'Manifesto', link: '/manifesto' },
       { text: 'Framework', link: '/framework' },
       { text: 'Toolkit', link: '/toolkit/' },
-      { text: 'Hodges', link: '/hodges' },
       {
         text: `v${hfeVersion}`,
         link: 'https://github.com/irarainey/human-first-engineering/blob/main/CHANGELOG.md',
@@ -67,6 +66,7 @@ export default defineConfig({
             { text: 'Overview', link: '/toolkit/' },
             { text: 'Implementation Guide', link: '/toolkit/implementation-guide' },
             { text: 'Practices', link: '/toolkit/practices' },
+            { text: 'Hodges', link: '/hodges' },
             { text: 'Context Engineering', link: '/toolkit/context-engineering' },
             { text: 'Slide Deck', link: '/toolkit/slide-deck' },
             { text: 'Developer FAQ', link: '/toolkit/developer-faq' },
