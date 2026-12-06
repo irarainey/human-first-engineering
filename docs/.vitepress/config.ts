@@ -52,6 +52,7 @@ export default defineConfig({
       { text: 'Manifesto', link: '/manifesto' },
       { text: 'Framework', link: '/framework' },
       { text: 'Toolkit', link: '/toolkit/' },
+      { text: 'Hodges', link: '/hodges' },
       {
         text: `v${hfeVersion}`,
         link: 'https://github.com/irarainey/human-first-engineering/blob/main/CHANGELOG.md',
