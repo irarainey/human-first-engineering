@@ -21,10 +21,14 @@ post_date: 2026-11-29
 
 ![Hodges logo](/hodges-logo.png)
 
+Hodges is a code review application in the Human-First Engineering toolkit.
+You can [install it on Windows or use it in your browser](#get-hodges).
+It uses AI to help you understand pull requests on GitHub and Azure DevOps
+and merge requests on GitLab.
+
 When a coding agent edits several files at once, it can be hard to tell what
 changes for the person using the software. Hodges explains the difference and
-points you to the code behind it. It works with pull requests on GitHub and
-Azure DevOps and merge requests on GitLab.
+points you to the code behind it.
 
 Hodges is **read-only**. You can read the team's discussion alongside the diff;
 Hodges doesn't send posted comments to the model. To reply, request changes,
