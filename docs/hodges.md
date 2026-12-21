@@ -1,8 +1,8 @@
 ---
 title: Hodges
 description: >-
-  Understand how a change affects your codebase. Hodges explains how edits
-  fit together across files so you can check the explanation against the diff.
+  Trace a change from the Hodges overview to the code and tests behind it.
+  Check the behaviour before you open or review a pull or merge request.
 post_title: Hodges
 author1: Human-First Engineering
 post_slug: hodges
@@ -12,8 +12,8 @@ categories: []
 tags: [code review, branches, pull requests, merge requests]
 ai_note: Written with AI assistance.
 summary: >-
-  How to use Hodges to understand changes made by you, another developer or a
-  coding agent, then check what the code actually does.
+  How to use Hodges to check a change against the diff, test what happens
+  and draft a pull or merge request from a reviewed branch.
 post_date: 2026-11-29
 ---
 
@@ -31,30 +31,40 @@ Hodges reads from a connected repository on GitHub.com, GitLab.com or Azure
 DevOps Services. It can't see uncommitted changes or commits you haven't
 pushed. If a pull request (PR) or merge request (MR) is already open, you can
 read the author's description and the team's discussion alongside the diff.
+Where the provider reports it, you can see which threads are still open,
+resolved or closed.
 
-Hodges is **read-only**: it can't edit code, post comments, approve or merge.
-To reply to a teammate, open the PR or MR on the repository website. Reviews
-send code changes to your chosen model provider, but not the team's posted
-comments. To browse a diff without sending code to the model, turn off
-automatic reviews before opening the change.
+Hodges is **read-only**. It can draft a PR or MR, but you submit it on the
+repository website. Hodges can't edit code, post comments, approve or merge.
+
+Reviews send changed paths and diffs to your chosen model provider, but not
+the team's posted comments. To browse a diff without sending code to a model,
+turn off **Preferences → Review runs → Automatically review PRs and files**
+before opening the change. This setting also applies to branches. Manual
+reviews, questions and line explanations still use the model.
 
 ## What Hodges helps you review
 
-- **Your branch before a PR or MR.** Choose **+** beside **Branches** to
-  follow a pushed branch. Open it to see what you've changed since it last
-  shared a commit with the target. Hodges uses the repository's default
-  branch unless you choose another in **Preferences → Repos**. This changes
-  the comparison in Hodges, not the target of an open request.
-- **The whole change.** Hodges reviews files first, then explains in
-  **Overview** what the edits do together. If a PR or MR makes several
-  distinct changes, each gets a heading, most important first. Open **Files**
-  to check the explanation against the diff. On a PR or MR, **Description**
-  also compares the author's title and description with the file reviews.
+- **Your branch before a PR or MR.** Choose **+** beside **Branches**, type
+  any part of the branch name, select a match and choose **Add**. Open the
+  branch to see what you've changed since it last shared a commit with the
+  target. Hodges uses the repository's default branch unless you choose
+  another in **Preferences → Repos**. This doesn't retarget an open request.
+- **The whole change.** Hodges reviews files first. **Overview** then
+  compares behaviour before and after the edits, with a heading for each
+  distinct change. For a refactor, it explains what moved or was renamed
+  and what still works the same way. On a PR or MR, **Description** also
+  checks the author's title and description against the file reviews.
+- **One behaviour across files.** Expand **Sources** under an overview
+  heading. Open a file's diff directly or choose **Follow this change** to
+  step through the relevant code, configuration, tests and documentation.
+  **Back to overview** returns you to the same heading. If a file you expect
+  isn't listed, look for it in **Files**.
 - **A specific concern.** In **Files**, filter by an exact risk rating or a
   minimum such as **At least Medium**. Hodges remembers this filter for each
   PR or MR. For a serious finding, read the note beside the affected lines.
-  Ask about the overview, a reviewed file or
-  selected lines; on a PR or MR you can also ask about a reviewed commit.
+  Ask about the overview, a reviewed file or selected lines. On a PR or MR
+  you can also ask about a reviewed commit.
   You can reopen a saved conversation without another model call.
 - **What's new since you last looked.** Sort open requests by recent activity
   or filter by author, risk or your own approval. After a push, Hodges can
@@ -69,11 +79,14 @@ automatic reviews before opening the change.
 
 Suppose your branch changes how an editor saves a draft. Before opening
 Hodges, write down what you expect: if the save fails, the draft should still
-be there. Push the branch and read its **Overview**. In **Files**, open the
-editor diff and find the condition that clears the draft. Select it and choose
-**Explain these lines** if you need help tracing the timeout. Then check the
-condition yourself. If the test only covers a successful save, try a failed
-one and check whether the draft survives.
+be there. Push the branch and read its **Overview**.
+
+Under the explanation of the save behaviour, expand **Sources** and choose
+**Follow this change**. Find the line that clears the draft. Does it run
+after every attempt or only when the save succeeds? Select the condition
+and choose **Explain these lines** if you need help tracing it. Use **Next**
+to look for a test that checks the draft survives a timeout. Run it yourself.
+If the tests only cover successful saves, try a failed one.
 
 That is how Hodges fits the [Human-First Engineering framework](./framework.md).
 You decide what matters before asking AI, use its explanation to find the code
@@ -82,12 +95,37 @@ disappears on your branch, you can fix it before asking for review. On
 someone else's request, describe how to reproduce the failure rather than
 quoting the tool's rating.
 
+## Opening a pull or merge request
+
+When the branch review finishes, choose **Create PR…** (**Create MR…** on
+GitLab) in the branch toolbar to [draft a request][create-request]. The
+button appears when the branch has changes, its overview is up to date and
+Hodges has checked that there's no open request from that branch.
+
+Your primary model turns the overview into a title and one to three bullet
+points. Hodges opens the provider's form with the source and target branches
+selected. GitHub and GitLab fill in both fields; Azure DevOps may leave the
+description blank. The link to the form includes the generated text and may
+stay in your browser history.
+
+Check the branches and edit the draft to match what you verified. In the
+editor example, say how you tested a timeout and what happened to the draft.
+Submit the request yourself on the provider's website.
+
 ## Get Hodges
 
-Download the Windows app from the [Hodges 1.7.0 release][release], open the
-browser address your team provides, or host it yourself with Docker. The
-[1.7.0 user guide][guide] covers setup and your first review. To run from
-source, see the [developer guide][developer-guide].
+Download the Windows installer or portable ZIP from the
+[Hodges 2.2.0 release][release]. Both need the Microsoft Edge WebView2
+Runtime. To use Hodges in a browser, open the address your team provides
+or host it yourself with Docker.
+
+**Upgrading from 1.x on Windows?** The new app can't import your connections,
+preferences or saved reviews. If you installed the APPX or Setup EXE, close
+and uninstall it before running the 2.x installer. Sign in and reconnect
+your repositories. See the [Windows upgrade instructions][upgrade].
+
+The [2.2.0 user guide][guide] covers setup and your first review. For Docker
+or running from source, see the [developer guide][developer-guide].
 
 Your model choice is independent of where the code lives: use GitHub Copilot,
 OpenAI, Anthropic, Azure or a compatible local model through Ollama. You can
@@ -95,6 +133,8 @@ set the review length and give the model guidance for all reviews or just one
 repository. For example, on a library used by older clients, ask it to flag
 changes that would break those clients.
 
-[release]: https://github.com/irarainey/hodges/releases/tag/1.7.0
-[guide]: https://github.com/irarainey/hodges/blob/1.7.0/USERGUIDE.md
-[developer-guide]: https://github.com/irarainey/hodges/blob/1.7.0/DEVELOPERGUIDE.md
+[create-request]: https://github.com/irarainey/hodges/blob/2.2.0/docs/guide/pull-list.md#open-a-pull-or-merge-request
+[release]: https://github.com/irarainey/hodges/releases/tag/2.2.0
+[upgrade]: https://github.com/irarainey/hodges/blob/2.2.0/docs/guide/install.md#windows-requirements-and-upgrades
+[guide]: https://github.com/irarainey/hodges/blob/2.2.0/USERGUIDE.md
+[developer-guide]: https://github.com/irarainey/hodges/blob/2.2.0/DEVELOPERGUIDE.md
